@@ -30,6 +30,7 @@ RUN_REQUIRES = [
     # works (assuming you build it from source too).
     # NumPy 1.21.2 is the first release with any wheels for Python 3.10, our minimum Python.
     "numpy >=1.21.2",
+    "hdf5-libs==2.3.0",
 ]
 
 if setup_configure.mpi_enabled():

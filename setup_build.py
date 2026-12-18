@@ -114,7 +114,9 @@ class h5py_build_ext(build_ext):
             settings['include_dirs'] += [mpi4py.get_include()]
 
         # TODO: should this only be done on UNIX?
-        if os.name != 'nt':
+        if sys.platform == 'darwin':
+            settings['extra_link_args'] = ['-Wl,-rpath,@loader_path/..']
+        elif os.name != 'nt':
             settings['runtime_library_dirs'] = settings['library_dirs']
 
         for module in ALL_MODULES:
