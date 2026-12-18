@@ -113,9 +113,10 @@ class h5py_build_ext(build_ext):
             import mpi4py
             settings['include_dirs'] += [mpi4py.get_include()]
 
-        # TODO: should this only be done on UNIX?
         if sys.platform == 'darwin':
             settings['extra_link_args'] = ['-Wl,-rpath,@loader_path/..']
+        elif sys.platform.startswith('linux'):
+            settings['runtime_library_dirs'] = ['$ORIGIN/../hdf5_libs/lib']
         elif os.name != 'nt':
             settings['runtime_library_dirs'] = settings['library_dirs']
 
